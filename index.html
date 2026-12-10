@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு (100 நபர்கள்)</title>
+  <title>VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு</title>
   <style>
     :root {
       --bg-black: #06070a;
@@ -259,7 +259,15 @@
       box-shadow: 0 0 18px rgba(0, 243, 255, 0.35), 0 0 18px rgba(255, 0, 127, 0.35);
     }
 
-    .btn-primary:active {
+    .btn-primary:disabled {
+      background: #1e2230;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+      text-shadow: none;
+    }
+
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -302,7 +310,7 @@
       box-shadow: 0 0 12px rgba(255, 0, 127, 0.4);
     }
 
-    /* Shift Buttons Grid */
+    /* Sequential Shift Buttons Grid */
     .shift-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
@@ -311,22 +319,51 @@
 
     .shift-btn {
       padding: 11px 6px;
-      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
       background: var(--card-elevated);
       border-radius: 9px;
       font-weight: 600;
       font-size: 0.85rem;
-      cursor: pointer;
       text-align: center;
       color: var(--text-muted);
       transition: 0.2s;
+      position: relative;
     }
 
+    /* Enabled Next Shift */
     .shift-btn.active {
       border-color: var(--neon-blue);
       background: var(--neon-blue-dim);
       color: var(--neon-blue);
-      box-shadow: 0 0 14px rgba(0, 243, 255, 0.35), inset 0 0 8px rgba(0, 243, 255, 0.2);
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.38), inset 0 0 8px rgba(0, 243, 255, 0.22);
+    }
+
+    /* Locked Upcoming Shifts */
+    .shift-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      background: #0a0c12;
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #64748b;
+    }
+
+    /* Already Completed Shifts */
+    .shift-btn.completed-shift {
+      opacity: 0.72;
+      border-color: rgba(255, 0, 127, 0.45);
+      background: rgba(255, 0, 127, 0.1);
+      color: #ff80bf;
+    }
+
+    .shift-status-hint {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      color: #ff80bf;
+      background: rgba(255, 0, 127, 0.1);
+      border: 1px solid rgba(255, 0, 127, 0.3);
+      padding: 7px 10px;
+      border-radius: 8px;
     }
 
     /* Quick Count Chips */
@@ -426,14 +463,37 @@
       color: var(--neon-blue);
     }
 
+    .action-btns {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+    }
+
+    .edit-btn {
+      background: rgba(0, 243, 255, 0.14);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.45);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.82rem;
+    }
+
+    .edit-btn:hover {
+      background: var(--neon-blue);
+      color: #000;
+    }
+
     .del-btn {
       background: var(--neon-rose-dim);
       color: #ff5ca8;
       border: 1px solid rgba(255, 0, 127, 0.4);
       border-radius: 6px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       cursor: pointer;
       font-weight: bold;
+      font-size: 0.82rem;
     }
 
     .del-btn:hover {
@@ -488,7 +548,7 @@
       box-shadow: 0 0 24px rgba(255, 0, 127, 0.85);
     }
 
-    /* Modal for Editing 100 Workers */
+    /* Modals (Workers & Edit Entry) */
     .modal {
       display: none;
       position: fixed;
@@ -554,11 +614,8 @@
                 <stop offset="100%" stop-color="#ff007f" />
               </linearGradient>
             </defs>
-            <!-- Sprouting Leaves at Top -->
             <path d="M 106 60 C 98 35, 72 20, 48 28 C 72 26, 94 42, 106 72 C 114 52, 130 40, 150 38 C 130 35, 114 45, 106 60 Z" fill="url(#vrsNeonGrad)" />
-            <!-- Coconut Crown Cap -->
             <path d="M 90 78 Q 104 71 116 78 Q 112 84 103 82 Q 94 84 90 78 Z" fill="url(#vrsNeonGrad)" />
-            <!-- V-Triangle Frame with Coconut Cutout in Center -->
             <path fill-rule="evenodd" d="
               M 32 82 
               L 172 82 
@@ -573,14 +630,14 @@
               Z" fill="url(#vrsNeonGrad)" />
           </svg>
         </div>
-        <div class="brand-titles">align-items:center;
+        <div class="brand-titles">
           <h1>VRS COCONUT FARMS</h1>
-          <p class="sub-title">             • தேங்காய் உரிப்பு கணக்கு</p>
+          <p class="sub-title">வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு</p>
         </div>
       </div>
 
       <div class="top-bar">
-        <input type="date" id="workDate" />
+        <input type="date" id="workDate" onchange="updateSequentialShiftState()" />
         <button class="btn btn-neon-outline" onclick="openWorkerModal()">👥 100 பேர் பெயர் திருத்து</button>
       </div>
     </header>
@@ -610,18 +667,19 @@
   <div class="card">
     <div class="form-group">
       <label for="workerSelect">1. உரியல் நபர் பெயர் (100 பேர்):</label>
-      <select id="workerSelect"></select>
+      <select id="workerSelect" onchange="updateSequentialShiftState()"></select>
     </div>
 
     <div class="form-group">
-      <label>2. ஷிப்ட் தேர்வு செய்க (5 ஷிப்ட்):</label>
+      <label>2. ஷிப்ட் (வரிசைப்படி மட்டும் எனேபிள் ஆகும்):</label>
       <div class="shift-grid" id="shiftGrid">
-        <button type="button" class="shift-btn active" data-shift="காலை (Shift 1)">காலை (Shift 1)</button>
+        <button type="button" class="shift-btn" data-shift="காலை (Shift 1)">காலை (Shift 1)</button>
         <button type="button" class="shift-btn" data-shift="மதியம் (Shift 2)">மதியம் (Shift 2)</button>
         <button type="button" class="shift-btn" data-shift="மாலை (Shift 3)">மாலை (Shift 3)</button>
         <button type="button" class="shift-btn" data-shift="இரவு (Shift 4)">இரவு (Shift 4)</button>
         <button type="button" class="shift-btn" data-shift="சிறப்பு (Shift 5)">சிறப்பு (Shift 5)</button>
       </div>
+      <div class="shift-status-hint" id="shiftHint">அடுத்த ஷிப்ட்: காலை (Shift 1)</div>
     </div>
 
     <div class="form-group">
@@ -636,7 +694,7 @@
       </div>
     </div>
 
-    <button type="button" class="btn btn-primary" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
+    <button type="button" class="btn btn-primary" id="submitEntryBtn" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
   </div>
 
   <!-- Shift Breakdown -->
@@ -656,7 +714,7 @@
             <th>பெயர்</th>
             <th>ஷிப்ட்</th>
             <th class="num-col">காய்கள்</th>
-            <th></th>
+            <th style="text-align:right;">திருத்து</th>
           </tr>
         </thead>
         <tbody id="entriesBody"></tbody>
@@ -697,6 +755,40 @@
   </div>
 </div>
 
+<!-- Modal to Edit an Existing Entry -->
+<div class="modal" id="editEntryModal">
+  <div class="modal-content" style="max-width: 440px;">
+    <h3 style="margin-top:0; color: var(--neon-blue);">✏️ பதிவைத் திருத்து (Edit Entry)</h3>
+    <input type="hidden" id="editEntryId" />
+
+    <div class="form-group">
+      <label for="editWorkerSelect">உரியல் நபர் பெயர்:</label>
+      <select id="editWorkerSelect"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="editShiftSelect">ஷிப்ட்:</label>
+      <select id="editShiftSelect">
+        <option value="காலை (Shift 1)">காலை (Shift 1)</option>
+        <option value="மதியம் (Shift 2)">மதியம் (Shift 2)</option>
+        <option value="மாலை (Shift 3)">மாலை (Shift 3)</option>
+        <option value="இரவு (Shift 4)">இரவு (Shift 4)</option>
+        <option value="சிறப்பு (Shift 5)">சிறப்பு (Shift 5)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="editCountInput">தேங்காய் எண்ணிக்கை:</label>
+      <input type="number" id="editCountInput" min="1" inputmode="numeric" />
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveEditedEntry()">💾 மாற்றங்களைச் சேமி</button>
+      <button class="btn btn-clear-calc" onclick="closeEditEntryModal()">ரத்து</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const TOTAL_WORKERS = 100;
   const SHIFTS = [
@@ -709,7 +801,6 @@
 
   let selectedShift = SHIFTS[0];
 
-  // Load saved workers (migrate smoothly if previously 30 workers were saved)
   function loadWorkers() {
     const saved100 = JSON.parse(localStorage.getItem("coconut_workers_100"));
     if (saved100 && Array.isArray(saved100) && saved100.length === TOTAL_WORKERS) {
@@ -727,26 +818,85 @@
   const dateInput = document.getElementById("workDate");
   dateInput.valueAsDate = new Date();
 
-  // Render Worker Dropdown (1 to 100)
+  // Render Worker Dropdowns (Main & Edit Modal)
   function renderWorkerDropdown() {
-    const select = document.getElementById("workerSelect");
-    select.innerHTML = workers
+    const optionsHtml = workers
       .map((name, idx) => `<option value="${name}">${idx + 1}. ${name}</option>`)
       .join("");
+    document.getElementById("workerSelect").innerHTML = optionsHtml;
+    document.getElementById("editWorkerSelect").innerHTML = optionsHtml;
   }
 
-  // Shift Button Selection
-  document.querySelectorAll(".shift-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".shift-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedShift = btn.dataset.shift;
+  // Strict Sequential Shift Locking per Worker + Date
+  function updateSequentialShiftState() {
+    const currentWorker = document.getElementById("workerSelect").value;
+    const currentDate = dateInput.value;
+
+    // Find highest shift index already entered for this worker on this date
+    const workerEntriesToday = entries.filter(
+      e => e.worker === currentWorker && e.date === currentDate
+    );
+
+    let maxCompletedIdx = -1;
+    workerEntriesToday.forEach(e => {
+      const idx = SHIFTS.indexOf(e.shift);
+      if (idx > maxCompletedIdx) {
+        maxCompletedIdx = idx;
+      }
     });
-  });
+
+    const nextAllowedIdx = maxCompletedIdx + 1;
+    const shiftButtons = document.querySelectorAll("#shiftGrid .shift-btn");
+    const submitBtn = document.getElementById("submitEntryBtn");
+    const countInput = document.getElementById("countInput");
+    const hintBox = document.getElementById("shiftHint");
+
+    shiftButtons.forEach((btn, idx) => {
+      btn.classList.remove("active", "completed-shift");
+      const baseLabel = SHIFTS[idx];
+
+      if (idx < nextAllowedIdx) {
+        // Already completed shift -> locked
+        btn.disabled = true;
+        btn.classList.add("completed-shift");
+        btn.innerText = `✓ ${baseLabel}`;
+      } else if (idx === nextAllowedIdx) {
+        // Only this next shift is enabled
+        btn.disabled = false;
+        btn.classList.add("active");
+        btn.innerText = `▶ ${baseLabel}`;
+      } else {
+        // Future shifts -> locked
+        btn.disabled = true;
+        btn.innerText = `🔒 ${baseLabel}`;
+      }
+    });
+
+    if (nextAllowedIdx < SHIFTS.length) {
+      selectedShift = SHIFTS[nextAllowedIdx];
+      submitBtn.disabled = false;
+      submitBtn.innerText = `✅ ஓகே (${selectedShift} சேர்)`;
+      countInput.disabled = false;
+      hintBox.innerHTML = `இப்போது <strong>${currentWorker}</strong> அவர்களுக்கு <strong>${selectedShift}</strong> மட்டும் எனேபிள் ஆகியுள்ளது.`;
+      hintBox.style.color = "#00f3ff";
+      hintBox.style.borderColor = "rgba(0, 243, 255, 0.35)";
+      hintBox.style.background = "rgba(0, 243, 255, 0.08)";
+    } else {
+      selectedShift = null;
+      submitBtn.disabled = true;
+      submitBtn.innerText = "🚫 5 ஷிப்டுகளும் முடிந்துவிட்டன";
+      countInput.disabled = true;
+      hintBox.innerHTML = `<strong>${currentWorker}</strong> அவர்களுக்கு இன்றைய 5 ஷிப்டுகளும் பதிவு செய்யப்பட்டுவிட்டன. திருத்த வேண்டுமானால் கீழே உள்ள ✏️ பட்டனை அழுத்தவும்.`;
+      hintBox.style.color = "#ff80bf";
+      hintBox.style.borderColor = "rgba(255, 0, 127, 0.4)";
+      hintBox.style.background = "rgba(255, 0, 127, 0.12)";
+    }
+  }
 
   // Quick Count Helpers
   function addCount(val) {
     const input = document.getElementById("countInput");
+    if (input.disabled) return;
     const current = parseInt(input.value) || 0;
     input.value = current + val;
   }
@@ -757,6 +907,11 @@
 
   // Add Entry
   function addEntry() {
+    if (!selectedShift) {
+      alert("இந்த நபருக்கு 5 ஷிப்டுகளும் ஏற்கனவே பதிவு செய்யப்பட்டுவிட்டன!");
+      return;
+    }
+
     const worker = document.getElementById("workerSelect").value;
     const countVal = parseInt(document.getElementById("countInput").value);
     const dateVal = dateInput.value;
@@ -774,14 +929,53 @@
       count: countVal
     });
 
-    saveAndRender();
     document.getElementById("countInput").value = "";
+    saveAndRender();
+  }
+
+  // Open Edit Modal for an Entry
+  function openEditEntryModal(id) {
+    const entry = entries.find(item => item.id === id);
+    if (!entry) return;
+
+    document.getElementById("editEntryId").value = entry.id;
+    document.getElementById("editWorkerSelect").value = entry.worker;
+    document.getElementById("editShiftSelect").value = entry.shift;
+    document.getElementById("editCountInput").value = entry.count;
+    document.getElementById("editEntryModal").style.display = "block";
+  }
+
+  function closeEditEntryModal() {
+    document.getElementById("editEntryModal").style.display = "none";
+  }
+
+  function saveEditedEntry() {
+    const id = parseInt(document.getElementById("editEntryId").value);
+    const updatedWorker = document.getElementById("editWorkerSelect").value;
+    const updatedShift = document.getElementById("editShiftSelect").value;
+    const updatedCount = parseInt(document.getElementById("editCountInput").value);
+
+    if (!updatedCount || updatedCount <= 0) {
+      alert("சரியான தேங்காய் எண்ணிக்கையை உள்ளிடவும்!");
+      return;
+    }
+
+    const index = entries.findIndex(item => item.id === id);
+    if (index !== -1) {
+      entries[index].worker = updatedWorker;
+      entries[index].shift = updatedShift;
+      entries[index].count = updatedCount;
+      saveAndRender();
+    }
+    closeEditEntryModal();
   }
 
   // Delete Single Entry
   function deleteEntry(id) {
-    entries = entries.filter(item => item.id !== id);
-    saveAndRender();
+    if (confirm("இந்தப் பதிவை நீக்க வேண்டுமா?")) {
+      entries = entries.filter(item => item.id !== id);
+      saveAndRender();
+    }
   }
 
   // Clear All Entries
@@ -793,10 +987,11 @@
     }
   }
 
-  // Save to LocalStorage & Update UI
+  // Save to LocalStorage & Update UI + Sequential Shift Lock
   function saveAndRender() {
     localStorage.setItem("coconut_entries", JSON.stringify(entries));
     renderTable();
+    updateSequentialShiftState();
   }
 
   function renderTable() {
@@ -821,7 +1016,12 @@
           <td><strong style="color:#fff;">${item.worker}</strong><br><small style="color:#94a3b8">${item.date}</small></td>
           <td style="color:#e2e8f0;">${item.shift}</td>
           <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
-          <td style="text-align:right"><button class="del-btn" onclick="deleteEntry(${item.id})">✕</button></td>
+          <td>
+            <div class="action-btns">
+              <button class="edit-btn" title="திருத்து" onclick="openEditEntryModal(${item.id})">✏️</button>
+              <button class="del-btn" title="அழி" onclick="deleteEntry(${item.id})">✕</button>
+            </div>
+          </td>
         </tr>
       `;
     }).join("");
@@ -861,10 +1061,15 @@
   }
 
   function sendCalcToCount() {
+    const countInput = document.getElementById("countInput");
+    if (countInput.disabled) {
+      alert("தற்போதைய நபருக்கு 5 ஷிப்டுகளும் முடிந்துவிட்டன!");
+      return;
+    }
     const res = Math.round(calculateMultiply());
     if (res > 0) {
-      document.getElementById("countInput").value = res;
-      document.getElementById("countInput").scrollIntoView({ behavior: "smooth", block: "center" });
+      countInput.value = res;
+      countInput.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
       alert("முதலில் கால்குலேட்டரில் எண்களை உள்ளிடவும்!");
     }
@@ -915,6 +1120,7 @@
     workers = updated;
     localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
     renderWorkerDropdown();
+    updateSequentialShiftState();
     closeWorkerModal();
   }
 
@@ -958,6 +1164,7 @@
   // Initial Load
   renderWorkerDropdown();
   renderTable();
+  updateSequentialShiftState();
 </script>
 
 </body>
