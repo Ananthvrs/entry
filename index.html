@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>தேங்காய் உரிப்பு கணக்கு - Neon Edition</title>
+  <title>VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு (100 நபர்கள்)</title>
   <style>
     :root {
       --bg-black: #06070a;
@@ -25,13 +25,12 @@
 
     body {
       margin: 0;
-      padding: 12px;
+      padding: 0 12px 135px 12px;
       background-color: var(--bg-black);
       background-image: 
-        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.08), transparent 35%);
+        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.09), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.09), transparent 35%);
       color: var(--text-main);
-      padding-bottom: 135px;
     }
 
     .container {
@@ -39,16 +38,30 @@
       margin: 0 auto;
     }
 
-    /* Header with Dual Neon Gradient Border */
+    /* Sticky Frozen Top Section: Header + Calculator */
+    .sticky-top-dock {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: rgba(6, 7, 10, 0.96);
+      backdrop-filter: blur(12px);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Header with VRS Logo & Dual Neon Gradient Border */
     header {
-      background: linear-gradient(135deg, #0c0e17 0%, #151021 100%);
+      background: linear-gradient(135deg, #0a0c14 0%, #160e1f 100%);
       border: 1.5px solid transparent;
       background-clip: padding-box;
       position: relative;
-      padding: 16px;
+      padding: 12px 14px;
       border-radius: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.15), 0 0 20px rgba(255, 0, 127, 0.12);
+      margin-bottom: 10px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.16), 0 0 20px rgba(255, 0, 127, 0.14);
     }
 
     header::before {
@@ -60,40 +73,78 @@
       z-index: -1;
     }
 
-    header h1 {
-      margin: 0 0 10px 0;
-      font-size: 1.3rem;
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 12px;
+      background: radial-gradient(circle, #141929 0%, #07080d 100%);
+      border: 1.5px solid var(--neon-blue);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.35), inset 0 0 8px rgba(255, 0, 127, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 6px rgba(0, 243, 255, 0.55));
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
       background: linear-gradient(90deg, var(--neon-blue), #ffffff, var(--neon-rose));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 18px rgba(0, 243, 255, 0.3);
+    }
+
+    .brand-titles .sub-title {
+      margin: 2px 0 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ff77bc;
+      text-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
     }
 
     .top-bar {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
     }
 
     .top-bar input[type="date"] {
-      padding: 8px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--neon-blue);
       background: #090b12;
       color: var(--neon-blue);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color-scheme: dark;
-      box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+      box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
     }
 
     .btn {
       border: none;
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -103,13 +154,98 @@
       background: var(--neon-rose-dim);
       color: #ff66b2;
       border: 1px solid var(--neon-rose);
-      box-shadow: 0 0 12px rgba(255, 0, 127, 0.25);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.25);
     }
 
     .btn-neon-outline:hover {
       background: var(--neon-rose);
       color: #fff;
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.6);
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
+    }
+
+    /* Mini Multiplication Calculator Box (Frozen inside Sticky Top) */
+    .calc-card {
+      background: linear-gradient(145deg, #120d1d 0%, #0b131e 100%);
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.22);
+    }
+
+    .calc-title {
+      font-weight: 700;
+      color: #ff66b2;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calc-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 6px;
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      background: #06070b;
+      color: #fff;
+    }
+
+    .calc-symbol {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--neon-rose);
+      text-shadow: 0 0 8px var(--neon-rose);
+    }
+
+    .calc-result-box {
+      flex: 1.25;
+      background: #06070b;
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+      box-shadow: inset 0 0 8px rgba(255, 0, 127, 0.25);
+      min-width: 85px;
+      overflow-x: auto;
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-use-calc {
+      flex: 1;
+      background: linear-gradient(90deg, #0099ff, #00f3ff);
+      color: #04070d;
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
+    }
+
+    .btn-clear-calc {
+      background: var(--neon-rose-dim);
+      color: #ff80bf;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      padding: 6px 10px;
+      font-size: 0.8rem;
     }
 
     .btn-primary {
@@ -305,92 +441,6 @@
       color: #fff;
     }
 
-    /* Mini Multiplication Calculator Box (Neon Pink & Blue) */
-    .calc-card {
-      background: linear-gradient(145deg, #120d1d 0%, #0b131e 100%);
-      border: 1.5px solid var(--neon-rose);
-      border-radius: 14px;
-      padding: 15px;
-      margin-bottom: 16px;
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.2);
-    }
-
-    .calc-title {
-      font-weight: 700;
-      color: #ff66b2;
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .calc-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .calc-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px;
-      border: 1.5px solid var(--neon-blue);
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: center;
-      background: #06070b;
-      color: #fff;
-    }
-
-    .calc-symbol {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--neon-rose);
-      text-shadow: 0 0 10px var(--neon-rose);
-    }
-
-    .calc-result-box {
-      flex: 1.25;
-      background: #06070b;
-      border: 1.5px solid var(--neon-rose);
-      border-radius: 8px;
-      padding: 9px 10px;
-      text-align: center;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--neon-blue);
-      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
-      box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.25);
-      min-width: 90px;
-      overflow-x: auto;
-    }
-
-    .calc-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-use-calc {
-      flex: 1;
-      background: linear-gradient(90deg, #0099ff, #00f3ff);
-      color: #04070d;
-      padding: 9px 10px;
-      font-size: 0.85rem;
-      box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
-    }
-
-    .btn-clear-calc {
-      background: var(--neon-rose-dim);
-      color: #ff80bf;
-      border: 1px solid rgba(255, 0, 127, 0.4);
-      padding: 8px 12px;
-      font-size: 0.85rem;
-    }
-
     /* Sticky Footer Total Bar */
     .bottom-bar {
       position: fixed;
@@ -438,15 +488,15 @@
       box-shadow: 0 0 24px rgba(255, 0, 127, 0.85);
     }
 
-    /* Modal for Editing 30 Workers */
+    /* Modal for Editing 100 Workers */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(6px);
-      z-index: 200;
-      padding: 16px;
+      z-index: 250;
+      padding: 14px;
       overflow-y: auto;
     }
 
@@ -454,8 +504,8 @@
       background: var(--card-bg);
       border: 1.5px solid var(--neon-blue);
       box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
-      max-width: 550px;
-      margin: 20px auto;
+      max-width: 560px;
+      margin: 15px auto;
       border-radius: 14px;
       padding: 18px;
       color: var(--text-main);
@@ -465,13 +515,19 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      max-height: 60vh;
+      max-height: 55vh;
       overflow-y: auto;
       margin: 12px 0;
       padding-right: 4px;
     }
 
     @media (max-width: 480px) {
+      .brand-titles h1 {
+        font-size: 1.1rem;
+      }
+      .brand-titles .sub-title {
+        font-size: 0.78rem;
+      }
       .worker-list-edit {
         grid-template-columns: 1fr;
       }
@@ -484,18 +540,76 @@
 <body>
 
 <div class="container">
-  <header>
-    <h1>🥥 தேங்காய் உரிப்பு கணக்கு</h1>
-    <div class="top-bar">
-      <input type="date" id="workDate" />
-      <button class="btn btn-neon-outline" onclick="openWorkerModal()">👥 30 பேர் பெயர் திருத்து</button>
+  <!-- FROZEN HEADER + CALCULATOR DOCK -->
+  <div class="sticky-top-dock">
+    <header>
+      <div class="brand-header">
+        <!-- Custom SVG Vector of VRS Coconut Farms Logo in Neon Blue & Rose -->
+        <div class="logo-badge" title="VRS COCONUT FARMS">
+          <svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vrsNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f3ff" />
+                <stop offset="55%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#ff007f" />
+              </linearGradient>
+            </defs>
+            <!-- Sprouting Leaves at Top -->
+            <path d="M 106 60 C 98 35, 72 20, 48 28 C 72 26, 94 42, 106 72 C 114 52, 130 40, 150 38 C 130 35, 114 45, 106 60 Z" fill="url(#vrsNeonGrad)" />
+            <!-- Coconut Crown Cap -->
+            <path d="M 90 78 Q 104 71 116 78 Q 112 84 103 82 Q 94 84 90 78 Z" fill="url(#vrsNeonGrad)" />
+            <!-- V-Triangle Frame with Coconut Cutout in Center -->
+            <path fill-rule="evenodd" d="
+              M 32 82 
+              L 172 82 
+              L 122 178 
+              C 112 195, 92 195, 82 178 
+              Z
+              M 82 82
+              C 58 102, 58 148, 84 166
+              C 92 172, 98 168, 103 171
+              C 109 174, 115 170, 121 165
+              C 146 146, 146 102, 122 82
+              Z" fill="url(#vrsNeonGrad)" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>VRS COCONUT FARMS</h1>
+          <p class="sub-title">வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு</p>
+        </div>
+      </div>
+
+      <div class="top-bar">
+        <input type="date" id="workDate" />
+        <button class="btn btn-neon-outline" onclick="openWorkerModal()">👥 100 பேர் பெயர் திருத்து</button>
+      </div>
+    </header>
+
+    <!-- Frozen Mini Multiplication Calculator -->
+    <div class="calc-card">
+      <div class="calc-title">
+        <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
+        <button type="button" class="btn btn-clear-calc" style="padding:4px 8px; font-size:0.72rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
+      </div>
+      <div class="calc-row">
+        <input type="number" id="calcNum1" placeholder="எண் 1" inputmode="decimal" oninput="calculateMultiply()" />
+        <span class="calc-symbol">×</span>
+        <input type="number" id="calcNum2" placeholder="எண் 2" inputmode="decimal" oninput="calculateMultiply()" />
+        <span class="calc-symbol">=</span>
+        <div class="calc-result-box" id="calcResult">0</div>
+      </div>
+      <div class="calc-actions">
+        <button type="button" class="btn btn-use-calc" onclick="sendCalcToCount()">⬇️ விடையை காய் எண்ணிக்கையில் போடு</button>
+        <button type="button" class="btn btn-clear-calc" onclick="clearCalc()">Clear</button>
+      </div>
     </div>
-  </header>
+  </div>
+  <!-- END FROZEN TOP DOCK -->
 
   <!-- Entry Card -->
   <div class="card">
     <div class="form-group">
-      <label for="workerSelect">1. உரியல் நபர் பெயர் (30 பேர்):</label>
+      <label for="workerSelect">1. உரியல் நபர் பெயர் (100 பேர்):</label>
       <select id="workerSelect"></select>
     </div>
 
@@ -556,25 +670,6 @@
       </table>
     </div>
   </div>
-
-  <!-- Mini Multiplication Calculator -->
-  <div class="calc-card">
-    <div class="calc-title">
-      <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
-      <button type="button" class="btn btn-clear-calc" style="padding:5px 9px; font-size:0.75rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
-    </div>
-    <div class="calc-row">
-      <input type="number" id="calcNum1" placeholder="எண் 1" inputmode="decimal" oninput="calculateMultiply()" />
-      <span class="calc-symbol">×</span>
-      <input type="number" id="calcNum2" placeholder="எண் 2" inputmode="decimal" oninput="calculateMultiply()" />
-      <span class="calc-symbol">=</span>
-      <div class="calc-result-box" id="calcResult">0</div>
-    </div>
-    <div class="calc-actions">
-      <button type="button" class="btn btn-use-calc" onclick="sendCalcToCount()">⬆️ விடையை காய் எண்ணிக்கையில் போடு</button>
-      <button type="button" class="btn btn-clear-calc" onclick="clearCalc()">Clear</button>
-    </div>
-  </div>
 </div>
 
 <!-- Sticky Bottom Bar -->
@@ -588,11 +683,12 @@
   </div>
 </div>
 
-<!-- Modal to Edit 30 Worker Names -->
+<!-- Modal to Edit 100 Worker Names -->
 <div class="modal" id="workerModal">
   <div class="modal-content">
-    <h3 style="margin-top:0; color: var(--neon-blue);">30 உரியல் நபர்களின் பெயர்கள்</h3>
-    <p style="font-size:0.85rem; color: var(--text-muted);">பெயர்களை மாற்றி 'சேமி' அழுத்தினால் போதும், நிரந்தரமாகப் பதிவாகிவிடும்.</p>
+    <h3 style="margin-top:0; color: var(--neon-blue);">100 உரியல் நபர்களின் பெயர்கள்</h3>
+    <p style="font-size:0.85rem; color: var(--text-muted); margin-bottom:8px;">பெயர்களை மாற்றி 'சேமி' அழுத்தினால் போதும், நிரந்தரமாகப் பதிவாகிவிடும்.</p>
+    <input type="text" id="workerSearchBox" placeholder="🔍 நபர் எண் அல்லது பெயரைத் தேடுங்கள்..." oninput="filterWorkerInputs()" style="margin-bottom:8px; padding:9px;" />
     <div class="worker-list-edit" id="workerInputs"></div>
     <div style="display:flex; gap:10px; margin-top:14px;">
       <button class="btn btn-primary" style="margin:0;" onclick="saveWorkers()">💾 சேமி (Save)</button>
@@ -602,6 +698,7 @@
 </div>
 
 <script>
+  const TOTAL_WORKERS = 100;
   const SHIFTS = [
     "காலை (Shift 1)",
     "மதியம் (Shift 2)",
@@ -611,8 +708,18 @@
   ];
 
   let selectedShift = SHIFTS[0];
-  let workers = JSON.parse(localStorage.getItem("coconut_workers_30")) || 
-                Array.from({ length: 30 }, (_, i) => `உரியல் ${i + 1}`);
+
+  // Load saved workers (migrate smoothly if previously 30 workers were saved)
+  function loadWorkers() {
+    const saved100 = JSON.parse(localStorage.getItem("coconut_workers_100"));
+    if (saved100 && Array.isArray(saved100) && saved100.length === TOTAL_WORKERS) {
+      return saved100;
+    }
+    const saved30 = JSON.parse(localStorage.getItem("coconut_workers_30")) || [];
+    return Array.from({ length: TOTAL_WORKERS }, (_, i) => saved30[i] || `உரியல் ${i + 1}`);
+  }
+
+  let workers = loadWorkers();
   let entries = JSON.parse(localStorage.getItem("coconut_entries")) || [];
   let currentGrandTotal = 0;
 
@@ -620,7 +727,7 @@
   const dateInput = document.getElementById("workDate");
   dateInput.valueAsDate = new Date();
 
-  // Render Worker Dropdown
+  // Render Worker Dropdown (1 to 100)
   function renderWorkerDropdown() {
     const select = document.getElementById("workerSelect");
     select.innerHTML = workers
@@ -769,16 +876,30 @@
     document.getElementById("calcResult").innerText = "0";
   }
 
-  // Worker Modal Functions
+  // Worker Modal Functions (100 Workers)
   function openWorkerModal() {
+    document.getElementById("workerSearchBox").value = "";
     const container = document.getElementById("workerInputs");
     container.innerHTML = workers.map((name, i) => `
-      <div>
+      <div class="worker-edit-item" data-index="${i + 1}">
         <small style="color: var(--neon-rose);">நபர் ${i + 1}</small>
         <input type="text" id="w_input_${i}" value="${name}" />
       </div>
     `).join("");
     document.getElementById("workerModal").style.display = "block";
+  }
+
+  function filterWorkerInputs() {
+    const query = document.getElementById("workerSearchBox").value.toLowerCase().trim();
+    document.querySelectorAll(".worker-edit-item").forEach(item => {
+      const idxText = item.dataset.index;
+      const valText = item.querySelector("input").value.toLowerCase();
+      if (idxText.includes(query) || valText.includes(query)) {
+        item.style.display = "block";
+      } else {
+        item.style.display = "none";
+      }
+    });
   }
 
   function closeWorkerModal() {
@@ -787,12 +908,12 @@
 
   function saveWorkers() {
     const updated = [];
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < TOTAL_WORKERS; i++) {
       const val = document.getElementById(`w_input_${i}`).value.trim();
       updated.push(val || `உரியல் ${i + 1}`);
     }
     workers = updated;
-    localStorage.setItem("coconut_workers_30", JSON.stringify(workers));
+    localStorage.setItem("coconut_workers_100", JSON.stringify(workers));
     renderWorkerDropdown();
     closeWorkerModal();
   }
@@ -805,6 +926,7 @@
     }
 
     let csvContent = "\uFEFF";
+    csvContent += "VRS COCONUT FARMS - தேங்காய் உரிப்பு கணக்கு\n";
     csvContent += "வ.எண்,தேதி,உரியல் பெயர்,ஷிப்ட்,காய்கள் எண்ணிக்கை\n";
 
     let total = 0;
@@ -825,9 +947,9 @@
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const fileDate = dateInput.value || "Coconut_Report";
+    const fileDate = dateInput.value || "Report";
     link.setAttribute("href", url);
-    link.setAttribute("download", `Coconut_Husking_${fileDate}.csv`);
+    link.setAttribute("download", `VRS_Coconut_Farms_${fileDate}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
