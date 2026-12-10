@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>தேங்காய் உரிப்பு கணக்கு - Neon Edition</title>
+  <style>
+    :root {
+      --bg-black: #06070a;
+      --card-bg: #0f111a;
+      --card-elevated: #161926;
+      --neon-blue: #00f3ff;
+      --neon-blue-dim: rgba(0, 243, 255, 0.14);
+      --neon-rose: #ff007f;
+      --neon-rose-dim: rgba(255, 0, 127, 0.15);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(0, 243, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background-color: var(--bg-black);
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.08), transparent 35%);
+      color: var(--text-main);
+      padding-bottom: 135px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header with Dual Neon Gradient Border */
+    header {
+      background: linear-gradient(135deg, #0c0e17 0%, #151021 100%);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.15), 0 0 20px rgba(255, 0, 127, 0.12);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-rose));
+      z-index: -1;
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.3rem;
+      background: linear-gradient(90deg, var(--neon-blue), #ffffff, var(--neon-rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 18px rgba(0, 243, 255, 0.3);
+    }
+
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top-bar input[type="date"] {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--neon-blue);
+      background: #090b12;
+      color: var(--neon-blue);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color-scheme: dark;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-neon-outline {
+      background: var(--neon-rose-dim);
+      color: #ff66b2;
+      border: 1px solid var(--neon-rose);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.25);
+    }
+
+    .btn-neon-outline:hover {
+      background: var(--neon-rose);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.6);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00c8ff, var(--neon-rose));
+      color: #ffffff;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      box-shadow: 0 0 18px rgba(0, 243, 255, 0.35), 0 0 18px rgba(255, 0, 127, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--neon-blue);
+      letter-spacing: 0.3px;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      border-radius: 9px;
+      font-size: 1rem;
+      background: #080910;
+      color: #ffffff;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    select:focus, input[type="number"]:focus, input[type="text"]:focus {
+      border-color: var(--neon-rose);
+      box-shadow: 0 0 12px rgba(255, 0, 127, 0.4);
+    }
+
+    /* Shift Buttons Grid */
+    .shift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+    }
+
+    .shift-btn {
+      padding: 11px 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: var(--card-elevated);
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .shift-btn.active {
+      border-color: var(--neon-blue);
+      background: var(--neon-blue-dim);
+      color: var(--neon-blue);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.35), inset 0 0 8px rgba(0, 243, 255, 0.2);
+    }
+
+    /* Quick Count Chips */
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: rgba(0, 243, 255, 0.1);
+      color: var(--neon-blue);
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--neon-blue);
+      color: #000;
+      box-shadow: 0 0 12px var(--neon-blue);
+    }
+
+    .chip-clear {
+      background: var(--neon-rose-dim);
+      color: #ff66b2;
+      border-color: var(--neon-rose);
+    }
+
+    .chip-clear:hover {
+      background: var(--neon-rose);
+      color: #fff;
+      box-shadow: 0 0 12px var(--neon-rose);
+    }
+
+    /* Shift Summary Pills */
+    .shift-summary {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .s-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 0, 127, 0.3);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.08);
+    }
+
+    .s-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .s-box strong {
+      font-size: 0.98rem;
+      color: var(--neon-blue);
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    th {
+      background: #141724;
+      color: var(--neon-rose);
+      font-weight: 700;
+    }
+
+    .num-col {
+      text-align: right;
+      font-weight: 700;
+      color: var(--neon-blue);
+    }
+
+    .del-btn {
+      background: var(--neon-rose-dim);
+      color: #ff5ca8;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .del-btn:hover {
+      background: var(--neon-rose);
+      color: #fff;
+    }
+
+    /* Mini Multiplication Calculator Box (Neon Pink & Blue) */
+    .calc-card {
+      background: linear-gradient(145deg, #120d1d 0%, #0b131e 100%);
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.2);
+    }
+
+    .calc-title {
+      font-weight: 700;
+      color: #ff66b2;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      border: 1.5px solid var(--neon-blue);
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      background: #06070b;
+      color: #fff;
+    }
+
+    .calc-symbol {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--neon-rose);
+      text-shadow: 0 0 10px var(--neon-rose);
+    }
+
+    .calc-result-box {
+      flex: 1.25;
+      background: #06070b;
+      border: 1.5px solid var(--neon-rose);
+      border-radius: 8px;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+      box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.25);
+      min-width: 90px;
+      overflow-x: auto;
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-use-calc {
+      flex: 1;
+      background: linear-gradient(90deg, #0099ff, #00f3ff);
+      color: #04070d;
+      padding: 9px 10px;
+      font-size: 0.85rem;
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.4);
+    }
+
+    .btn-clear-calc {
+      background: var(--neon-rose-dim);
+      color: #ff80bf;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Sticky Footer Total Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 9, 16, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--neon-blue);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 22px rgba(0, 243, 255, 0.2);
+      z-index: 100;
+    }
+
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .total-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .total-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 14px rgba(0, 243, 255, 0.7);
+    }
+
+    .btn-excel {
+      background: linear-gradient(90deg, var(--neon-rose), #ff3399);
+      color: white;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      box-shadow: 0 0 16px rgba(255, 0, 127, 0.55);
+    }
+
+    .btn-excel:hover {
+      box-shadow: 0 0 24px rgba(255, 0, 127, 0.85);
+    }
+
+    /* Modal for Editing 30 Workers */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1.5px solid var(--neon-blue);
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
+      max-width: 550px;
+      margin: 20px auto;
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--text-main);
+    }
+
+    .worker-list-edit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-height: 60vh;
+      overflow-y: auto;
+      margin: 12px 0;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .worker-list-edit {
+        grid-template-columns: 1fr;
+      }
+      .shift-summary {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🥥 தேங்காய் உரிப்பு கணக்கு</h1>
+    <div class="top-bar">
+      <input type="date" id="workDate" />
+      <button class="btn btn-neon-outline" onclick="openWorkerModal()">👥 30 பேர் பெயர் திருத்து</button>
+    </div>
+  </header>
+
+  <!-- Entry Card -->
+  <div class="card">
+    <div class="form-group">
+      <label for="workerSelect">1. உரியல் நபர் பெயர் (30 பேர்):</label>
+      <select id="workerSelect"></select>
+    </div>
+
+    <div class="form-group">
+      <label>2. ஷிப்ட் தேர்வு செய்க (5 ஷிப்ட்):</label>
+      <div class="shift-grid" id="shiftGrid">
+        <button type="button" class="shift-btn active" data-shift="காலை (Shift 1)">காலை (Shift 1)</button>
+        <button type="button" class="shift-btn" data-shift="மதியம் (Shift 2)">மதியம் (Shift 2)</button>
+        <button type="button" class="shift-btn" data-shift="மாலை (Shift 3)">மாலை (Shift 3)</button>
+        <button type="button" class="shift-btn" data-shift="இரவு (Shift 4)">இரவு (Shift 4)</button>
+        <button type="button" class="shift-btn" data-shift="சிறப்பு (Shift 5)">சிறப்பு (Shift 5)</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="countInput">3. உரித்த தேங்காய் எண்ணிக்கை:</label>
+      <input type="number" id="countInput" placeholder="எண்ணிக்கையை உள்ளிடவும் (உதா: 250)" min="1" inputmode="numeric" />
+      <div class="quick-chips">
+        <button type="button" class="chip" onclick="addCount(50)">+50</button>
+        <button type="button" class="chip" onclick="addCount(100)">+100</button>
+        <button type="button" class="chip" onclick="addCount(250)">+250</button>
+        <button type="button" class="chip" onclick="addCount(500)">+500</button>
+        <button type="button" class="chip chip-clear" onclick="clearCount()">Clear</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="addEntry()">✅ ஓகே (கணக்கில் சேர்)</button>
+  </div>
+
+  <!-- Shift Breakdown -->
+  <div class="shift-summary" id="shiftSummary"></div>
+
+  <!-- Entries Table -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="color: var(--neon-blue);">பதிவு செய்யப்பட்ட விவரங்கள் (<span id="entryCount">0</span>)</strong>
+      <button class="del-btn" onclick="clearAllEntries()" style="font-size:0.8rem;">அனைத்தும் அழி</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>பெயர்</th>
+            <th>ஷிப்ட்</th>
+            <th class="num-col">காய்கள்</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+        <tfoot>
+          <tr style="background: rgba(0, 243, 255, 0.08); font-weight:bold;">
+            <td colspan="3" style="color: #fff;">மொத்த காய்கள் (Total)</td>
+            <td class="num-col" id="tableTotal" style="font-size: 1.05rem;">0</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mini Multiplication Calculator -->
+  <div class="calc-card">
+    <div class="calc-title">
+      <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
+      <button type="button" class="btn btn-clear-calc" style="padding:5px 9px; font-size:0.75rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
+    </div>
+    <div class="calc-row">
+      <input type="number" id="calcNum1" placeholder="எண் 1" inputmode="decimal" oninput="calculateMultiply()" />
+      <span class="calc-symbol">×</span>
+      <input type="number" id="calcNum2" placeholder="எண் 2" inputmode="decimal" oninput="calculateMultiply()" />
+      <span class="calc-symbol">=</span>
+      <div class="calc-result-box" id="calcResult">0</div>
+    </div>
+    <div class="calc-actions">
+      <button type="button" class="btn btn-use-calc" onclick="sendCalcToCount()">⬆️ விடையை காய் எண்ணிக்கையில் போடு</button>
+      <button type="button" class="btn btn-clear-calc" onclick="clearCalc()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Bottom Bar -->
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div>
+      <div class="total-label">மொத்த தேங்காய் (Grand Total)</div>
+      <div class="total-value" id="grandTotal">0</div>
+    </div>
+    <button class="btn btn-excel" onclick="exportToExcel()">📥 Excel-ல் சேமி</button>
+  </div>
+</div>
+
+<!-- Modal to Edit 30 Worker Names -->
+<div class="modal" id="workerModal">
+  <div class="modal-content">
+    <h3 style="margin-top:0; color: var(--neon-blue);">30 உரியல் நபர்களின் பெயர்கள்</h3>
+    <p style="font-size:0.85rem; color: var(--text-muted);">பெயர்களை மாற்றி 'சேமி' அழுத்தினால் போதும், நிரந்தரமாகப் பதிவாகிவிடும்.</p>
+    <div class="worker-list-edit" id="workerInputs"></div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" style="margin:0;" onclick="saveWorkers()">💾 சேமி (Save)</button>
+      <button class="btn btn-clear-calc" onclick="closeWorkerModal()">மூடு</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SHIFTS = [
+    "காலை (Shift 1)",
+    "மதியம் (Shift 2)",
+    "மாலை (Shift 3)",
+    "இரவு (Shift 4)",
+    "சிறப்பு (Shift 5)"
+  ];
+
+  let selectedShift = SHIFTS[0];
+  let workers = JSON.parse(localStorage.getItem("coconut_workers_30")) || 
+                Array.from({ length: 30 }, (_, i) => `உரியல் ${i + 1}`);
+  let entries = JSON.parse(localStorage.getItem("coconut_entries")) || [];
+  let currentGrandTotal = 0;
+
+  // Initialize Date to Today
+  const dateInput = document.getElementById("workDate");
+  dateInput.valueAsDate = new Date();
+
+  // Render Worker Dropdown
+  function renderWorkerDropdown() {
+    const select = document.getElementById("workerSelect");
+    select.innerHTML = workers
+      .map((name, idx) => `<option value="${name}">${idx + 1}. ${name}</option>`)
+      .join("");
+  }
+
+  // Shift Button Selection
+  document.querySelectorAll(".shift-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".shift-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedShift = btn.dataset.shift;
+    });
+  });
+
+  // Quick Count Helpers
+  function addCount(val) {
+    const input = document.getElementById("countInput");
+    const current = parseInt(input.value) || 0;
+    input.value = current + val;
+  }
+
+  function clearCount() {
+    document.getElementById("countInput").value = "";
+  }
+
+  // Add Entry
+  function addEntry() {
+    const worker = document.getElementById("workerSelect").value;
+    const countVal = parseInt(document.getElementById("countInput").value);
+    const dateVal = dateInput.value;
+
+    if (!countVal || countVal <= 0) {
+      alert("தயவுசெய்து தேங்காய் எண்ணிக்கையை உள்ளிடவும்!");
+      return;
+    }
+
+    entries.push({
+      id: Date.now(),
+      date: dateVal,
+      worker: worker,
+      shift: selectedShift,
+      count: countVal
+    });
+
+    saveAndRender();
+    document.getElementById("countInput").value = "";
+  }
+
+  // Delete Single Entry
+  function deleteEntry(id) {
+    entries = entries.filter(item => item.id !== id);
+    saveAndRender();
+  }
+
+  // Clear All Entries
+  function clearAllEntries() {
+    if (entries.length === 0) return;
+    if (confirm("அனைத்து பதிவுகளையும் அழிக்க வேண்டுமா?")) {
+      entries = [];
+      saveAndRender();
+    }
+  }
+
+  // Save to LocalStorage & Update UI
+  function saveAndRender() {
+    localStorage.setItem("coconut_entries", JSON.stringify(entries));
+    renderTable();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("entriesBody");
+    let grandTotal = 0;
+    const shiftTotals = {
+      "காலை (Shift 1)": 0,
+      "மதியம் (Shift 2)": 0,
+      "மாலை (Shift 3)": 0,
+      "இரவு (Shift 4)": 0,
+      "சிறப்பு (Shift 5)": 0
+    };
+
+    tbody.innerHTML = entries.map((item, index) => {
+      grandTotal += item.count;
+      if (shiftTotals[item.shift] !== undefined) {
+        shiftTotals[item.shift] += item.count;
+      }
+      return `
+        <tr>
+          <td style="color:#94a3b8;">${index + 1}</td>
+          <td><strong style="color:#fff;">${item.worker}</strong><br><small style="color:#94a3b8">${item.date}</small></td>
+          <td style="color:#e2e8f0;">${item.shift}</td>
+          <td class="num-col">${item.count.toLocaleString('en-IN')}</td>
+          <td style="text-align:right"><button class="del-btn" onclick="deleteEntry(${item.id})">✕</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    currentGrandTotal = grandTotal;
+    document.getElementById("entryCount").innerText = entries.length;
+    document.getElementById("tableTotal").innerText = grandTotal.toLocaleString('en-IN');
+    document.getElementById("grandTotal").innerText = grandTotal.toLocaleString('en-IN');
+
+    // Render Shift Summary Boxes
+    const summaryDiv = document.getElementById("shiftSummary");
+    summaryDiv.innerHTML = SHIFTS.map(s => {
+      const shortName = s.split(" ")[0];
+      return `
+        <div class="s-box">
+          <span>${shortName}</span>
+          <strong>${shiftTotals[s].toLocaleString('en-IN')}</strong>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Mini Calculator Functions
+  function calculateMultiply() {
+    const n1 = parseFloat(document.getElementById("calcNum1").value) || 0;
+    const n2 = parseFloat(document.getElementById("calcNum2").value) || 0;
+    const product = n1 * n2;
+    const formatted = Number.isInteger(product) ? product : parseFloat(product.toFixed(2));
+    document.getElementById("calcResult").innerText = formatted.toLocaleString('en-IN');
+    return formatted;
+  }
+
+  function fillGrandTotalToCalc() {
+    document.getElementById("calcNum1").value = currentGrandTotal;
+    calculateMultiply();
+    document.getElementById("calcNum2").focus();
+  }
+
+  function sendCalcToCount() {
+    const res = Math.round(calculateMultiply());
+    if (res > 0) {
+      document.getElementById("countInput").value = res;
+      document.getElementById("countInput").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      alert("முதலில் கால்குலேட்டரில் எண்களை உள்ளிடவும்!");
+    }
+  }
+
+  function clearCalc() {
+    document.getElementById("calcNum1").value = "";
+    document.getElementById("calcNum2").value = "";
+    document.getElementById("calcResult").innerText = "0";
+  }
+
+  // Worker Modal Functions
+  function openWorkerModal() {
+    const container = document.getElementById("workerInputs");
+    container.innerHTML = workers.map((name, i) => `
+      <div>
+        <small style="color: var(--neon-rose);">நபர் ${i + 1}</small>
+        <input type="text" id="w_input_${i}" value="${name}" />
+      </div>
+    `).join("");
+    document.getElementById("workerModal").style.display = "block";
+  }
+
+  function closeWorkerModal() {
+    document.getElementById("workerModal").style.display = "none";
+  }
+
+  function saveWorkers() {
+    const updated = [];
+    for (let i = 0; i < 30; i++) {
+      const val = document.getElementById(`w_input_${i}`).value.trim();
+      updated.push(val || `உரியல் ${i + 1}`);
+    }
+    workers = updated;
+    localStorage.setItem("coconut_workers_30", JSON.stringify(workers));
+    renderWorkerDropdown();
+    closeWorkerModal();
+  }
+
+  // Export to Excel (CSV with UTF-8 BOM for Tamil support)
+  function exportToExcel() {
+    if (entries.length === 0) {
+      alert("சேமிப்பதற்கு எந்தப் பதிவும் இல்லை!");
+      return;
+    }
+
+    let csvContent = "\uFEFF";
+    csvContent += "வ.எண்,தேதி,உரியல் பெயர்,ஷிப்ட்,காய்கள் எண்ணிக்கை\n";
+
+    let total = 0;
+    entries.forEach((item, idx) => {
+      total += item.count;
+      const row = [
+        idx + 1,
+        item.date,
+        `"${item.worker}"`,
+        `"${item.shift}"`,
+        item.count
+      ].join(",");
+      csvContent += row + "\n";
+    });
+
+    csvContent += `,,,மொத்த காய்கள் (Total),${total}\n`;
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const fileDate = dateInput.value || "Coconut_Report";
+    link.setAttribute("href", url);
+    link.setAttribute("download", `Coconut_Husking_${fileDate}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  // Initial Load
+  renderWorkerDropdown();
+  renderTable();
+</script>
+
+</body>
+</html>
