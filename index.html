@@ -25,7 +25,7 @@
 
     body {
       margin: 0;
-      padding: 0 12px 135px 12px;
+      padding: 12px 12px 135px 12px;
       background-color: var(--bg-black);
       background-image: 
         radial-gradient(circle at 15% 10%, rgba(0, 243, 255, 0.09), transparent 35%),
@@ -38,18 +38,9 @@
       margin: 0 auto;
     }
 
-    /* Sticky Frozen Top Section: Header + Calculator */
-    .sticky-top-dock {
-      position: sticky;
-      top: 0;
-      z-index: 150;
-      background: rgba(6, 7, 10, 0.96);
-      backdrop-filter: blur(12px);
-      padding-top: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    /* Normal Scrollable Top Section: Header + Calculator */
+    .top-dock {
+      margin-bottom: 14px;
     }
 
     /* Header with VRS Logo & Dual Neon Gradient Border */
@@ -58,9 +49,9 @@
       border: 1.5px solid transparent;
       background-clip: padding-box;
       position: relative;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       box-shadow: 0 0 20px rgba(0, 243, 255, 0.16), 0 0 20px rgba(255, 0, 127, 0.14);
     }
 
@@ -83,9 +74,9 @@
     }
 
     .logo-badge {
-      width: 52px;
-      height: 52px;
-      min-width: 52px;
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
       border-radius: 12px;
       background: radial-gradient(circle, #141929 0%, #07080d 100%);
       border: 1.5px solid var(--neon-blue);
@@ -104,7 +95,7 @@
 
     .brand-titles h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       background: linear-gradient(90deg, var(--neon-blue), #ffffff, var(--neon-rose));
@@ -114,7 +105,7 @@
 
     .brand-titles .sub-title {
       margin: 2px 0 0 0;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #ff77bc;
       text-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
@@ -129,12 +120,12 @@
     }
 
     .top-bar input[type="date"] {
-      padding: 6px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid var(--neon-blue);
       background: #090b12;
       color: var(--neon-blue);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color-scheme: dark;
       box-shadow: 0 0 8px rgba(0, 243, 255, 0.2);
@@ -163,20 +154,20 @@
       box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
     }
 
-    /* Mini Multiplication Calculator Box (Frozen inside Sticky Top) */
+    /* Mini Multiplication Calculator Box */
     .calc-card {
       background: linear-gradient(145deg, #120d1d 0%, #0b131e 100%);
       border: 1.5px solid var(--neon-rose);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
       box-shadow: 0 0 16px rgba(255, 0, 127, 0.22);
     }
 
     .calc-title {
       font-weight: 700;
       color: #ff66b2;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -186,16 +177,16 @@
     .calc-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .calc-row input {
       flex: 1;
       min-width: 0;
-      padding: 8px 6px;
+      padding: 9px 6px;
       border: 1.5px solid var(--neon-blue);
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       text-align: center;
       background: #06070b;
@@ -203,7 +194,7 @@
     }
 
     .calc-symbol {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--neon-rose);
       text-shadow: 0 0 8px var(--neon-rose);
@@ -214,9 +205,9 @@
       background: #06070b;
       border: 1.5px solid var(--neon-rose);
       border-radius: 8px;
-      padding: 7px 8px;
+      padding: 8px 8px;
       text-align: center;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--neon-blue);
       text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
@@ -227,16 +218,16 @@
 
     .calc-actions {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .btn-use-calc {
       flex: 1;
       background: linear-gradient(90deg, #0099ff, #00f3ff);
       color: #04070d;
-      padding: 7px 8px;
-      font-size: 0.8rem;
+      padding: 8px 10px;
+      font-size: 0.82rem;
       box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
     }
 
@@ -244,8 +235,8 @@
       background: var(--neon-rose-dim);
       color: #ff80bf;
       border: 1px solid rgba(255, 0, 127, 0.4);
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      padding: 7px 12px;
+      font-size: 0.82rem;
     }
 
     .btn-primary {
@@ -600,8 +591,8 @@
 <body>
 
 <div class="container">
-  <!-- FROZEN HEADER + CALCULATOR DOCK -->
-  <div class="sticky-top-dock">
+  <!-- SCROLLABLE HEADER + CALCULATOR SECTION -->
+  <div class="top-dock">
     <header>
       <div class="brand-header">
         <!-- Custom SVG Vector of VRS Coconut Farms Logo in Neon Blue & Rose -->
@@ -632,7 +623,7 @@
         </div>
         <div class="brand-titles">
           <h1>VRS COCONUT FARMS</h1>
-          <p class="sub-title">தேங்காய் உரிப்பு கணக்கு</p>
+          <p class="sub-title">வி.ஆர்.எஸ் கோகனட் ஃபார்ம்ஸ் • தேங்காய் உரிப்பு கணக்கு</p>
         </div>
       </div>
 
@@ -642,10 +633,10 @@
       </div>
     </header>
 
-    <!-- Frozen Mini Multiplication Calculator -->
+    <!-- Mini Multiplication Calculator -->
     <div class="calc-card">
       <div class="calc-title">
-        <span>🧮 கால்குலேட்டர் (Multiply)</span>
+        <span>🧮 பெருக்கல் கால்குலேட்டர் (Multiply)</span>
         <button type="button" class="btn btn-clear-calc" style="padding:4px 8px; font-size:0.72rem;" onclick="fillGrandTotalToCalc()">மொத்த காய்களை நிரப்பு</button>
       </div>
       <div class="calc-row">
@@ -661,7 +652,7 @@
       </div>
     </div>
   </div>
-  <!-- END FROZEN TOP DOCK -->
+  <!-- END TOP SECTION -->
 
   <!-- Entry Card -->
   <div class="card">
@@ -832,7 +823,6 @@
     const currentWorker = document.getElementById("workerSelect").value;
     const currentDate = dateInput.value;
 
-    // Find highest shift index already entered for this worker on this date
     const workerEntriesToday = entries.filter(
       e => e.worker === currentWorker && e.date === currentDate
     );
@@ -856,17 +846,14 @@
       const baseLabel = SHIFTS[idx];
 
       if (idx < nextAllowedIdx) {
-        // Already completed shift -> locked
         btn.disabled = true;
         btn.classList.add("completed-shift");
         btn.innerText = `✓ ${baseLabel}`;
       } else if (idx === nextAllowedIdx) {
-        // Only this next shift is enabled
         btn.disabled = false;
         btn.classList.add("active");
         btn.innerText = `▶ ${baseLabel}`;
       } else {
-        // Future shifts -> locked
         btn.disabled = true;
         btn.innerText = `🔒 ${baseLabel}`;
       }
